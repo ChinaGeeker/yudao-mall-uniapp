@@ -130,6 +130,7 @@
       if (state.orderInfo.status !== 0) {
         // 非待支付，可能是已支付，可能是已退款
         state.result = 'paid';
+        console.log('【支付结果】订单已支付，orderType:', state.orderType, 'status:', state.orderInfo.status);
         // #ifdef MP
         uni.showModal({
           title: '支付结果',
@@ -137,6 +138,7 @@
           content: '支付成功',
           success: () => {
             // 订阅只能由用户主动触发，只能包一层 showModal 诱导用户点击
+            console.log('【支付结果】用户点击确定，准备订阅');
             autoSubscribeMessage();
           },
         });

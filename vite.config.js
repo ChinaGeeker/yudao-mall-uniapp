@@ -29,6 +29,13 @@ export default (command, mode) => {
 			hmr: {
 				overlay: true,
 			},
+			proxy: {
+				'/app-api': {
+					target: 'http://120.76.201.9:8082',
+					changeOrigin: true,
+					secure: false,
+				},
+			},
 		},
 	};
 };
