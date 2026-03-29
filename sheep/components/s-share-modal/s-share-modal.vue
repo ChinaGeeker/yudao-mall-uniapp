@@ -67,7 +67,7 @@
   import { ref, unref, reactive, computed } from 'vue';
   import sheep from '@/sheep';
   import canvasPoster from './canvas-poster/index.vue';
-  import { closeShareModal, showAuthModal } from '@/sheep/hooks/useModal';
+  import { closeShareModal } from '@/sheep/hooks/useModal';
 
   const show = computed(() => sheep.$store('modal').share);
   const shareConfig = computed(() => sheep.$store('app').platform.share);
@@ -89,7 +89,7 @@
   const onShareByPoster = () => {
     closeShareModal();
     if (!sheep.$store('user').isLogin) {
-      showAuthModal();
+      sheep.$router.go('/pages/user/auth');
       return;
     }
     unref(SharePosterRef).getPoster();

@@ -57,7 +57,6 @@
   import sheep from '@/sheep';
   import {
     showShareModal,
-    showAuthModal,
   } from '@/sheep/hooks/useModal';
 
   // 用户信息
@@ -115,7 +114,8 @@
 
   // 绑定手机号
   function onBind() {
-    showAuthModal('changeMobile');
+    // 跳转到登录页面进行手机号绑定
+    sheep.$router.go('/pages/user/auth');
   }
 </script>
 

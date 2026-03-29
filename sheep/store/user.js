@@ -3,7 +3,7 @@ import $share from '@/sheep/platform/share';
 import { clone, cloneDeep } from 'lodash-es';
 import cart from './cart';
 import app from './app';
-import { showAuthModal } from '@/sheep/hooks/useModal';
+
 import UserApi from '@/sheep/api/member/user';
 import PayWalletApi from '@/sheep/api/pay/wallet';
 import OrderApi from '@/sheep/api/trade/order';
@@ -138,7 +138,9 @@ const user = defineStore({
 
       // 提醒绑定手机号
       if (app().platform.bind_mobile && !this.userInfo.mobile) {
-        showAuthModal('changeMobile');
+        uni.navigateTo({
+          url: '/pages/user/auth',
+        });
       }
 
       // 绑定推广员

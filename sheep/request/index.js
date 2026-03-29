@@ -7,7 +7,7 @@ import Request from 'luch-request';
 import { apiPath, baseUrl, tenantId } from '@/sheep/config';
 import $store from '@/sheep/store';
 import $platform from '@/sheep/platform';
-import { showAuthModal } from '@/sheep/hooks/useModal';
+import sheep from '@/sheep';
 import AuthUtil from '@/sheep/api/member/auth';
 import { getTerminal } from '@/sheep/helper/const';
 
@@ -71,11 +71,11 @@ const http = new Request({
  */
 http.interceptors.request.use(
   (config) => {
-    // 自定义处理【auth 授权】：必须登录的接口，则跳出 AuthModal 登录弹窗
-    if (config.custom.auth && !$store('user').isLogin) {
-      showAuthModal();
-      return Promise.reject();
-    }
+    // 自定义处理【auth 授权】：必须登录的接口，则跳转到登录页面
+		if (config.custom.auth && !$store('user').isLogin) {
+			sheep.$router.go('/pages/user/auth');
+			return Promise.reject();
+		}
 
     // 自定义处理【loading 加载中】：如果需要显示 loading，则显示 loading
     if (config.custom.showLoading) {
@@ -280,7 +280,7 @@ const refreshToken = async (config) => {
 const handleAuthorized = () => {
   const userStore = $store('user');
   userStore.logout(true);
-  showAuthModal();
+  sheep.$router.go('/pages/user/auth');
   // 登录超时
   return Promise.reject({
     code: 401,

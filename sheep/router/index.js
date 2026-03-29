@@ -59,7 +59,9 @@ const _go = (
 
   // 页面登录拦截
   if (nextRoute.meta?.auth && !$store('user').isLogin) {
-    showAuthModal();
+    // 跳转到登录页面，传递当前页面作为返回地址
+    const currentUrl = page + (query ? '?' + query : '');
+    _go('/pages/user/auth', { returnUrl: currentUrl });
     return;
   }
 

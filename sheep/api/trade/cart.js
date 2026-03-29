@@ -41,7 +41,6 @@ const CartApi = {
       method: 'GET',
       custom: {
         showLoading: false,
-        auth: true,
       },
     });
   },

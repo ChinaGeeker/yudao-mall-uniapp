@@ -184,7 +184,7 @@
   import { computed, reactive, onBeforeMount } from 'vue';
   import sheep from '@/sheep';
   import { clone } from 'lodash-es';
-  import { showAuthModal } from '@/sheep/hooks/useModal';
+
   import UserApi from '@/sheep/api/member/user';
   import {
     chooseAndUploadFile,
@@ -219,7 +219,8 @@
 
   // 修改手机号
   const onChangeMobile = () => {
-    showAuthModal('changeMobile');
+    // 跳转到登录页面进行手机号绑定
+    sheep.$router.go('/pages/user/auth');
   };
 
   // 选择微信的头像，进行上传
@@ -243,7 +244,8 @@
 
   // 修改密码
   function onSetPassword() {
-    showAuthModal('changePassword');
+    // 跳转到登录页面进行密码修改
+    sheep.$router.go('/pages/user/auth');
   }
 
   // 绑定第三方账号

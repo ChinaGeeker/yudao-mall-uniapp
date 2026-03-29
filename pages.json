@@ -261,6 +261,19 @@
 		{
 			"root": "pages/user",
 			"pages": [{
+					"path": "auth",
+					"style": {
+						"navigationBarTitleText": "会员登录",
+						"navigationStyle": "custom"
+					},
+					"meta": {
+						"auth": false,
+						"sync": true,
+						"title": "会员登录",
+						"group": "用户中心"
+					}
+				},
+				{
 					"path": "info",
 					"style": {
 						"navigationBarTitleText": "我的信息"
